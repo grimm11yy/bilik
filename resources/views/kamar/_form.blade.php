@@ -47,7 +47,7 @@
                 <label class="form-check-label" for="f{{ $f->kodeFasilitas }}">{{ $f->namaFasilitas }}</label>
             </div>
         @empty
-            <div class="text-muted small">Belum ada data fasilitas.</div>
+            <div class="text-muted small">Belum ada data fasilitas. <a href="{{ route('fasilitas.create') }}">Tambah fasilitas</a></div>
         @endforelse
         @error('fasilitas.*') <div class="text-danger small">{{ $message }}</div> @enderror
     </div>

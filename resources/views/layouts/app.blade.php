@@ -36,6 +36,7 @@
                 @endif
                 @if ($isPemilik)
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('kamar.*') ? 'active' : '' }}" href="{{ route('kamar.index') }}">Kamar</a></li>
+                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('fasilitas.*') ? 'active' : '' }}" href="{{ route('fasilitas.index') }}">Fasilitas</a></li>
                 @elseif (! $pengguna)
                     <li class="nav-item"><a class="nav-link" href="{{ route('beranda') }}">Kamar Tersedia</a></li>
                 @endif

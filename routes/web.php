@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BerandaController;
+use App\Http\Controllers\FasilitasController;
 use App\Http\Controllers\KamarController;
 use Illuminate\Support\Facades\Route;
 
@@ -25,4 +26,6 @@ Route::middleware('auth:pemilik,penyewa')->group(function () {
 // Khusus pemilik
 Route::middleware('auth:pemilik')->group(function () {
     Route::resource('kamar', KamarController::class);
+    Route::resource('fasilitas', FasilitasController::class)
+        ->except('show')->parameters(['fasilitas' => 'fasilitas']);
 });
