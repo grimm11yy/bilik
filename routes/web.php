@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\FasilitasController;
 use App\Http\Controllers\KamarController;
+use App\Http\Controllers\PenyewaController;
 use Illuminate\Support\Facades\Route;
 
 // Halaman publik: daftar kamar yang masih tersedia
@@ -28,4 +29,5 @@ Route::middleware('auth:pemilik')->group(function () {
     Route::resource('kamar', KamarController::class);
     Route::resource('fasilitas', FasilitasController::class)
         ->except('show')->parameters(['fasilitas' => 'fasilitas']);
+    Route::resource('penyewa', PenyewaController::class)->parameters(['penyewa' => 'penyewa']);
 });

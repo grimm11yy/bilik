@@ -5,8 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Penyewa;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Validation\Rule;
-use Illuminate\Validation\Rules\Password;
 use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
@@ -49,19 +47,7 @@ class AuthController extends Controller
     // Registrasi hanya untuk calon penyewa
     public function register(Request $request)
     {
-        $data = $request->validate([
-            'nik' => ['required', 'digits:16', 'unique:penyewa,nik'],
-            'namaLengkap' => ['required', 'string', 'max:100'],
-            'jenisKelamin' => ['required', 'in:L,P'],
-            'noTelpon' => ['required', 'regex:/^08[0-9]{8,11}$/'],
-            'alamatAsal' => ['required', 'string', 'max:255'],
-            'username' => [
-                'required', 'string', 'min:4', 'max:50', 'alpha_dash',
-                Rule::unique('penyewa', 'username'),
-                Rule::unique('pemilik', 'username'),
-            ],
-            'password' => ['required', 'confirmed', Password::min(8)],
-        ]);
+        $data = $request->validate(PenyewaController::aturanValidasi());
 
         $penyewa = Penyewa::create($data);
         Auth::guard('penyewa')->login($penyewa);
