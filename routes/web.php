@@ -1,11 +1,11 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BerandaController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+// Halaman publik: daftar kamar yang masih tersedia
+Route::get('/', [BerandaController::class, 'index'])->name('beranda');
 
 // Hanya untuk pengguna yang belum login
 Route::middleware('guest:pemilik,penyewa')->group(function () {

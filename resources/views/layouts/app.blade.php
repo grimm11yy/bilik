@@ -23,7 +23,7 @@
 
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
     <div class="container">
-        <a class="navbar-brand" href="{{ $pengguna ? route('dashboard') : url('/') }}">
+        <a class="navbar-brand" href="{{ $pengguna ? route('dashboard') : route('beranda') }}">
             <i class="bi bi-house-door-fill"></i> Bilik
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
@@ -33,6 +33,8 @@
             <ul class="navbar-nav me-auto">
                 @if ($pengguna)
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">Dashboard</a></li>
+                @else
+                    <li class="nav-item"><a class="nav-link" href="{{ route('beranda') }}">Kamar Tersedia</a></li>
                 @endif
             </ul>
 
