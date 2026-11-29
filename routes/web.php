@@ -2,11 +2,13 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BerandaController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\FasilitasController;
 use App\Http\Controllers\KamarController;
 use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\PenyewaanController;
 use App\Http\Controllers\PenyewaController;
+use App\Http\Controllers\ProfilController;
 use Illuminate\Support\Facades\Route;
 
 // Halaman publik: daftar kamar yang masih tersedia
@@ -23,7 +25,7 @@ Route::middleware('guest:pemilik,penyewa')->group(function () {
 // Bisa diakses pemilik maupun penyewa yang sudah login
 Route::middleware('auth:pemilik,penyewa')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
-    Route::view('/dashboard', 'dashboard')->name('dashboard');
+    Route::get('/dashboard', DashboardController::class)->name('dashboard');
     Route::get('/penyewaan', [PenyewaanController::class, 'index'])->name('penyewaan.index');
     Route::get('/penyewaan/{penyewaan}', [PenyewaanController::class, 'show'])
         ->whereNumber('penyewaan')->name('penyewaan.show');
@@ -47,4 +49,6 @@ Route::middleware('auth:pemilik')->group(function () {
 Route::middleware('auth:penyewa')->group(function () {
     Route::get('/penyewaan/ajukan', [PenyewaanController::class, 'create'])->name('penyewaan.create');
     Route::post('/penyewaan', [PenyewaanController::class, 'store'])->name('penyewaan.store');
+    Route::get('/profil', [ProfilController::class, 'edit'])->name('profil.edit');
+    Route::put('/profil', [ProfilController::class, 'update'])->name('profil.update');
 });

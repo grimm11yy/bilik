@@ -56,6 +56,10 @@
                             <span class="badge bg-light text-primary">{{ $isPemilik ? 'Pemilik' : 'Penyewa' }}</span>
                         </a>
                         <ul class="dropdown-menu dropdown-menu-end">
+                            @if ($isPenyewa)
+                                <li><a class="dropdown-item" href="{{ route('profil.edit') }}"><i class="bi bi-pencil-square"></i> Profil Saya</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                            @endif
                             <li>
                                 <form method="POST" action="{{ route('logout') }}">
                                     @csrf
