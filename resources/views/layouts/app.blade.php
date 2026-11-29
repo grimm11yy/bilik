@@ -33,7 +33,10 @@
             <ul class="navbar-nav me-auto">
                 @if ($pengguna)
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('dashboard') ? 'active' : '' }}" href="{{ route('dashboard') }}">Dashboard</a></li>
-                @else
+                @endif
+                @if ($isPemilik)
+                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('kamar.*') ? 'active' : '' }}" href="{{ route('kamar.index') }}">Kamar</a></li>
+                @elseif (! $pengguna)
                     <li class="nav-item"><a class="nav-link" href="{{ route('beranda') }}">Kamar Tersedia</a></li>
                 @endif
             </ul>

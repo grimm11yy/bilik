@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BerandaController;
+use App\Http\Controllers\KamarController;
 use Illuminate\Support\Facades\Route;
 
 // Halaman publik: daftar kamar yang masih tersedia
@@ -19,4 +20,9 @@ Route::middleware('guest:pemilik,penyewa')->group(function () {
 Route::middleware('auth:pemilik,penyewa')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::view('/dashboard', 'dashboard')->name('dashboard');
+});
+
+// Khusus pemilik
+Route::middleware('auth:pemilik')->group(function () {
+    Route::resource('kamar', KamarController::class);
 });
