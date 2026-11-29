@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\FasilitasController;
 use App\Http\Controllers\KamarController;
+use App\Http\Controllers\PenyewaanController;
 use App\Http\Controllers\PenyewaController;
 use Illuminate\Support\Facades\Route;
 
@@ -22,6 +23,10 @@ Route::middleware('guest:pemilik,penyewa')->group(function () {
 Route::middleware('auth:pemilik,penyewa')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::view('/dashboard', 'dashboard')->name('dashboard');
+    Route::get('/penyewaan', [PenyewaanController::class, 'index'])->name('penyewaan.index');
+    Route::get('/penyewaan/{penyewaan}', [PenyewaanController::class, 'show'])
+        ->whereNumber('penyewaan')->name('penyewaan.show');
+    Route::delete('/penyewaan/{penyewaan}', [PenyewaanController::class, 'destroy'])->name('penyewaan.destroy');
 });
 
 // Khusus pemilik
@@ -30,4 +35,14 @@ Route::middleware('auth:pemilik')->group(function () {
     Route::resource('fasilitas', FasilitasController::class)
         ->except('show')->parameters(['fasilitas' => 'fasilitas']);
     Route::resource('penyewa', PenyewaController::class)->parameters(['penyewa' => 'penyewa']);
+
+    Route::patch('/penyewaan/{penyewaan}/konfirmasi', [PenyewaanController::class, 'konfirmasi'])->name('penyewaan.konfirmasi');
+    Route::patch('/penyewaan/{penyewaan}/tolak', [PenyewaanController::class, 'tolak'])->name('penyewaan.tolak');
+    Route::patch('/penyewaan/{penyewaan}/selesai', [PenyewaanController::class, 'selesai'])->name('penyewaan.selesai');
+});
+
+// Khusus penyewa
+Route::middleware('auth:penyewa')->group(function () {
+    Route::get('/penyewaan/ajukan', [PenyewaanController::class, 'create'])->name('penyewaan.create');
+    Route::post('/penyewaan', [PenyewaanController::class, 'store'])->name('penyewaan.store');
 });

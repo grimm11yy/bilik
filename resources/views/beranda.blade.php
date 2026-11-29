@@ -24,9 +24,11 @@
                     @endforeach
                 </div>
                 <div class="card-footer bg-white border-0">
-                    @guest('penyewa')
+                    @auth('penyewa')
+                        <a href="{{ route('penyewaan.create', ['kamar' => $k->noKamar]) }}" class="btn btn-primary btn-sm w-100">Ajukan Sewa</a>
+                    @else
                         <a href="{{ route('login') }}" class="btn btn-outline-primary btn-sm w-100">Login untuk mengajukan sewa</a>
-                    @endguest
+                    @endauth
                 </div>
             </div>
         </div>

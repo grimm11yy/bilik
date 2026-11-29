@@ -40,7 +40,7 @@
                             <td>{{ $p->tanggalMasuk->format('d/m/Y') }}</td>
                             <td>{{ $p->tanggalKeluar->format('d/m/Y') }}</td>
                             <td>@include('partials.badge-status', ['status' => $p->status])</td>
-                            <td></td>
+                            <td class="text-end"><a href="{{ route('penyewaan.show', $p) }}" class="btn btn-sm btn-outline-primary">Detail</a></td>
                         </tr>
                     @empty
                         <tr><td colspan="5" class="text-center text-muted py-4">Belum pernah disewa.</td></tr>
