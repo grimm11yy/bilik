@@ -18,6 +18,7 @@
                     <button class="btn btn-outline-danger"><i class="bi bi-x-lg"></i> Tolak</button>
                 </form>
             @elseif ($penyewaan->status === 'dikonfirmasi')
+                <a href="{{ route('pembayaran.create', ['penyewaan' => $penyewaan->idPenyewaan]) }}" class="btn btn-primary"><i class="bi bi-cash"></i> Catat Pembayaran</a>
                 <form method="POST" action="{{ route('penyewaan.selesai', $penyewaan) }}" onsubmit="return confirm('Akhiri masa sewa? Kamar akan kembali tersedia.')">
                     @csrf @method('PATCH')
                     <button class="btn btn-outline-secondary"><i class="bi bi-flag"></i> Selesaikan</button>

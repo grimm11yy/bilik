@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BerandaController;
 use App\Http\Controllers\FasilitasController;
 use App\Http\Controllers\KamarController;
+use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\PenyewaanController;
 use App\Http\Controllers\PenyewaController;
 use Illuminate\Support\Facades\Route;
@@ -35,6 +36,7 @@ Route::middleware('auth:pemilik')->group(function () {
     Route::resource('fasilitas', FasilitasController::class)
         ->except('show')->parameters(['fasilitas' => 'fasilitas']);
     Route::resource('penyewa', PenyewaController::class)->parameters(['penyewa' => 'penyewa']);
+    Route::resource('pembayaran', PembayaranController::class)->except('show');
 
     Route::patch('/penyewaan/{penyewaan}/konfirmasi', [PenyewaanController::class, 'konfirmasi'])->name('penyewaan.konfirmasi');
     Route::patch('/penyewaan/{penyewaan}/tolak', [PenyewaanController::class, 'tolak'])->name('penyewaan.tolak');

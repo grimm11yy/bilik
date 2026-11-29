@@ -39,6 +39,7 @@
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('fasilitas.*') ? 'active' : '' }}" href="{{ route('fasilitas.index') }}">Fasilitas</a></li>
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('penyewa.*') ? 'active' : '' }}" href="{{ route('penyewa.index') }}">Penyewa</a></li>
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('penyewaan.*') ? 'active' : '' }}" href="{{ route('penyewaan.index') }}">Penyewaan</a></li>
+                    <li class="nav-item"><a class="nav-link {{ request()->routeIs('pembayaran.*') ? 'active' : '' }}" href="{{ route('pembayaran.index') }}">Pembayaran</a></li>
                 @elseif ($isPenyewa)
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('penyewaan.create') ? 'active' : '' }}" href="{{ route('penyewaan.create') }}">Ajukan Sewa</a></li>
                     <li class="nav-item"><a class="nav-link {{ request()->routeIs('penyewaan.index', 'penyewaan.show') ? 'active' : '' }}" href="{{ route('penyewaan.index') }}">Penyewaan Saya</a></li>
