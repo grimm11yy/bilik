@@ -1,58 +1,94 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Bilik
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi web pengelolaan kos berbasis Laravel. Dibuat untuk Tugas Pengganti UTS mata kuliah Penerapan Teknologi Internet.
 
-## About Laravel
+## Deskripsi
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Calon penyewa kos biasanya harus datang atau bertanya satu per satu untuk tahu kamar mana yang masih kosong, berapa harganya, dan apa fasilitasnya. Di sisi pemilik, data kamar, penyewa, dan pembayaran bulanan sering masih dicatat manual sehingga mudah terlewat siapa yang belum bayar.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Bilik menyelesaikan dua hal itu:
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Calon penyewa** bisa melihat kamar yang tersedia beserta harga dan fasilitasnya tanpa login, mendaftar akun, lalu mengajukan sewa langsung dari aplikasi.
+- **Pemilik** mengelola data kamar, fasilitas, penyewa, pengajuan sewa, dan pembayaran di satu tempat, serta melihat ringkasan kondisi kos di dashboard.
 
-## Learning Laravel
+## Fitur Utama
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+**Publik**
+- Beranda berisi daftar kamar yang masih tersedia, lengkap dengan harga dan fasilitas.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+**Autentikasi**
+- Login dengan username dan password untuk dua jenis pengguna: pemilik dan penyewa.
+- Registrasi akun untuk calon penyewa.
+- Halaman privat hanya bisa dibuka setelah login, dan setiap halaman dibatasi sesuai peran.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+**Pemilik**
+- Dashboard: jumlah kamar kosong dan terisi, pengajuan baru, total pembayaran bulan ini, dan daftar penyewa yang belum membayar bulan ini.
+- CRUD kamar, termasuk pengaturan fasilitas tiap kamar dan filter status.
+- CRUD fasilitas, dengan kode fasilitas dibuat otomatis (F01, F02, ...).
+- CRUD penyewa, dengan pencarian berdasarkan nama atau NIK.
+- Pengelolaan penyewaan: konfirmasi, tolak, atau selesaikan masa sewa. Status kamar berubah otomatis.
+- CRUD pembayaran per bulan, dengan filter periode dan pencegahan pembayaran ganda untuk periode yang sama.
 
-## Agentic Development
+**Penyewa**
+- Dashboard berisi kamar yang sedang disewa, masa sewa, status pembayaran bulan ini, dan riwayat penyewaan.
+- Mengajukan sewa kamar. Tanggal keluar dan total biaya dihitung otomatis.
+- Melihat dan membatalkan pengajuan yang belum diproses.
+- Mengubah profil sendiri.
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Database
 
-```bash
-composer require laravel/boost --dev
+| Tabel | Isi | Relasi |
+|---|---|---|
+| `pemilik` | Akun pemilik kos | Memproses banyak `penyewaan` |
+| `penyewa` | Data dan akun penyewa (kunci: NIK) | Memiliki banyak `penyewaan` |
+| `kamar` | Nomor, tipe, harga, status kamar | Memiliki banyak `penyewaan`; banyak-ke-banyak dengan `fasilitas` |
+| `fasilitas` | Kode dan nama fasilitas | Banyak-ke-banyak dengan `kamar` |
+| `kamar_fasilitas` | Tabel penghubung kamar dan fasilitas | |
+| `penyewaan` | Pengajuan dan masa sewa | Milik satu `penyewa` dan satu `kamar`; memiliki banyak `pembayaran` |
+| `pembayaran` | Pembayaran per bulan | Milik satu `penyewaan` |
 
-php artisan boost:install
-```
+## Teknologi
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+- PHP 8.3 atau lebih baru
+- Laravel 13
+- MySQL / MariaDB
+- Blade dan Bootstrap 5 (dimuat dari CDN, jadi tidak perlu `npm install`)
+- Bootstrap Icons
 
-## Contributing
+## Cara Menjalankan
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Kebutuhan: PHP 8.3+, Composer, dan MySQL/MariaDB (misalnya lewat XAMPP atau Laragon).
 
-## Code of Conduct
+1. Clone repository dan masuk ke foldernya.
+   ```bash
+   git clone https://github.com/grimm11yy/bilik.git
+   cd bilik
+   ```
+2. Pasang dependensi PHP.
+   ```bash
+   composer install
+   ```
+3. Salin file konfigurasi dan buat application key.
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+4. Buat database kosong bernama `bilik` di MySQL. Kalau username atau password MySQL berbeda dari `root` tanpa password, sesuaikan `DB_USERNAME` dan `DB_PASSWORD` di `.env`.
+5. Buat tabel dan isi data contoh.
+   ```bash
+   php artisan migrate --seed
+   ```
+6. Jalankan server.
+   ```bash
+   php artisan serve
+   ```
+7. Buka http://localhost:8000 di browser.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Akun contoh
 
-## Security Vulnerabilities
+Semua akun contoh dari seeder memakai password `password`.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Peran | Username |
+|---|---|
+| Pemilik | `admin` |
+| Penyewa | `budi`, `siti`, `rina` |
