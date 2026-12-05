@@ -4,7 +4,7 @@
 @section('content')
 <h4 class="mb-3">Tambah Kamar</h4>
 <div class="card"><div class="card-body">
-    <form method="POST" action="{{ route('kamar.store') }}" novalidate>
+    <form method="POST" action="{{ route('kamar.store') }}" enctype="multipart/form-data" novalidate>
         @csrf
         @include('kamar._form')
         <div class="mt-4">

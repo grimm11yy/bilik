@@ -17,7 +17,8 @@
 <div class="row g-3">
     @forelse ($kamar as $k)
         <div class="col-sm-6 col-lg-4">
-            <div class="card kartu-kamar h-100">
+            <div class="card kartu-kamar h-100 overflow-hidden">
+                @include('partials.foto-kamar', ['kamar' => $k, 'kelas' => 'foto-detail'])
                 <div class="card-body">
                     <div class="d-flex justify-content-between">
                         <h5 class="card-title mb-1"><i class="bi bi-door-open" style="color:#8b5a2b"></i> Kamar {{ $k->noKamar }}</h5>

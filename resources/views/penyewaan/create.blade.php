@@ -18,6 +18,7 @@
                     <input type="radio" class="btn-check" name="noKamar" id="k{{ $k->noKamar }}" value="{{ $k->noKamar }}"
                            data-harga="{{ (int) $k->hargaPerBulan }}" @checked(old('noKamar', $dipilih) === $k->noKamar)>
                     <label class="btn btn-outline-primary w-100 text-start" for="k{{ $k->noKamar }}">
+                        @include('partials.foto-kamar', ['kamar' => $k, 'kelas' => 'foto-pilih rounded mb-2'])
                         <strong>Kamar {{ $k->noKamar }}</strong> · {{ $k->tipeKamar }}<br>
                         <span>@rupiah($k->hargaPerBulan) /bulan</span><br>
                         <small>{{ $k->fasilitas->pluck('namaFasilitas')->join(', ') ?: 'Tanpa fasilitas tambahan' }}</small>

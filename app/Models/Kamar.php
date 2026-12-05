@@ -13,7 +13,16 @@ class Kamar extends Model
     public $incrementing = false;
     protected $keyType = 'string';
 
-    protected $fillable = ['noKamar', 'tipeKamar', 'hargaPerBulan', 'statusKamar'];
+    protected $fillable = ['noKamar', 'tipeKamar', 'hargaPerBulan', 'statusKamar', 'foto'];
+
+    // Folder penyimpanan foto, relatif terhadap folder public
+    public const FOLDER_FOTO = 'uploads/kamar';
+
+    // URL foto kamar, atau null jika belum ada foto
+    public function getFotoUrlAttribute(): ?string
+    {
+        return $this->foto ? asset(self::FOLDER_FOTO.'/'.$this->foto) : null;
+    }
 
     // Relasi M:N lewat tabel kamar_fasilitas
     public function fasilitas(): BelongsToMany

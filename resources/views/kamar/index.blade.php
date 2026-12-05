@@ -18,11 +18,12 @@
     <div class="table-responsive">
         <table class="table table-hover align-middle mb-0">
             <thead class="table-light">
-                <tr><th>No. Kamar</th><th>Tipe</th><th>Harga/Bulan</th><th>Fasilitas</th><th>Status</th><th class="text-end">Aksi</th></tr>
+                <tr><th>Foto</th><th>No. Kamar</th><th>Tipe</th><th>Harga/Bulan</th><th>Fasilitas</th><th>Status</th><th class="text-end">Aksi</th></tr>
             </thead>
             <tbody>
             @forelse ($kamar as $k)
                 <tr>
+                    <td style="width: 84px">@include('partials.foto-kamar', ['kamar' => $k, 'kelas' => 'foto-thumb'])</td>
                     <td class="fw-semibold">{{ $k->noKamar }}</td>
                     <td>{{ $k->tipeKamar }}</td>
                     <td>@rupiah($k->hargaPerBulan)</td>
@@ -39,7 +40,7 @@
                     </td>
                 </tr>
             @empty
-                <tr><td colspan="6" class="text-center text-muted py-4">Belum ada data kamar.</td></tr>
+                <tr><td colspan="7" class="text-center text-muted py-4">Belum ada data kamar.</td></tr>
             @endforelse
             </tbody>
         </table>

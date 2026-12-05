@@ -12,7 +12,9 @@
 
 <div class="row g-3">
     <div class="col-md-4">
-        <div class="card h-100"><div class="card-body">
+        <div class="card h-100 overflow-hidden">
+            @include('partials.foto-kamar', ['kamar' => $kamar, 'kelas' => 'foto-detail'])
+            <div class="card-body">
             <dl class="mb-0">
                 <dt>Tipe</dt><dd>{{ $kamar->tipeKamar }}</dd>
                 <dt>Harga per Bulan</dt><dd>@rupiah($kamar->hargaPerBulan)</dd>

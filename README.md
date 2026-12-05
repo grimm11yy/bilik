@@ -14,7 +14,7 @@ Bilik menyelesaikan dua hal itu:
 ## Fitur Utama
 
 **Publik**
-- Beranda berisi daftar kamar yang masih tersedia, lengkap dengan harga dan fasilitas.
+- Beranda berisi daftar kamar yang masih tersedia, lengkap dengan foto, harga, dan fasilitas.
 
 **Autentikasi**
 - Login dengan username dan password untuk dua jenis pengguna: pemilik dan penyewa.
@@ -23,7 +23,7 @@ Bilik menyelesaikan dua hal itu:
 
 **Pemilik**
 - Dashboard: jumlah kamar kosong dan terisi, pengajuan baru, total pembayaran bulan ini, dan daftar penyewa yang belum membayar bulan ini.
-- CRUD kamar, termasuk pengaturan fasilitas tiap kamar dan filter status.
+- CRUD kamar, termasuk pengaturan fasilitas tiap kamar, unggah foto kamar (JPG, PNG, atau WebP, maksimal 2 MB), dan filter status.
 - CRUD fasilitas, dengan kode fasilitas dibuat otomatis (F01, F02, ...).
 - CRUD penyewa, dengan pencarian berdasarkan nama atau NIK.
 - Pengelolaan penyewaan: konfirmasi, tolak, atau selesaikan masa sewa. Status kamar berubah otomatis.
@@ -41,7 +41,7 @@ Bilik menyelesaikan dua hal itu:
 |---|---|---|
 | `pemilik` | Akun pemilik kos | Memproses banyak `penyewaan` |
 | `penyewa` | Data dan akun penyewa (kunci: NIK) | Memiliki banyak `penyewaan` |
-| `kamar` | Nomor, tipe, harga, status kamar | Memiliki banyak `penyewaan`; banyak-ke-banyak dengan `fasilitas` |
+| `kamar` | Nomor, tipe, harga, status, dan foto kamar | Memiliki banyak `penyewaan`; banyak-ke-banyak dengan `fasilitas` |
 | `fasilitas` | Kode dan nama fasilitas | Banyak-ke-banyak dengan `kamar` |
 | `kamar_fasilitas` | Tabel penghubung kamar dan fasilitas | |
 | `penyewaan` | Pengajuan dan masa sewa | Milik satu `penyewa` dan satu `kamar`; memiliki banyak `pembayaran` |
@@ -92,3 +92,5 @@ Semua akun contoh dari seeder memakai password `password`.
 |---|---|
 | Pemilik | `admin` |
 | Penyewa | `budi`, `siti`, `rina` |
+
+Seeder juga memasang foto contoh pada setiap kamar. Sumber dan lisensi fotonya ada di `database/seeders/foto/CREDITS.md`. Untuk kamar yang belum berfoto di database yang sudah ada, jalankan `php artisan db:seed --class=FotoKamarSeeder`.

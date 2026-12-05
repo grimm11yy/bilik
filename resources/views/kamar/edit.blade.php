@@ -4,7 +4,7 @@
 @section('content')
 <h4 class="mb-3">Ubah Kamar {{ $kamar->noKamar }}</h4>
 <div class="card"><div class="card-body">
-    <form method="POST" action="{{ route('kamar.update', $kamar) }}" novalidate>
+    <form method="POST" action="{{ route('kamar.update', $kamar) }}" enctype="multipart/form-data" novalidate>
         @csrf
         @method('PUT')
         @include('kamar._form')

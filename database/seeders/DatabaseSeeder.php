@@ -48,6 +48,7 @@ class DatabaseSeeder extends Seeder
             Kamar::create(['noKamar' => $no, 'tipeKamar' => $tipe, 'hargaPerBulan' => $harga])
                 ->fasilitas()->sync($fas);
         }
+        $this->call(FotoKamarSeeder::class);
 
         $budi = Penyewa::create([
             'nik' => '3273010101020001', 'namaLengkap' => 'Budi Santoso', 'jenisKelamin' => 'L',
