@@ -6,13 +6,10 @@
     <title>@yield('title', 'Bilik') · Bilik</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <style>
-        body { background: #f4f6f9; }
-        .navbar-brand { font-weight: 700; letter-spacing: .5px; }
-        .card { border: 0; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
-        .table th { white-space: nowrap; }
-        .stat-icon { font-size: 2rem; opacity: .8; }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link href="{{ asset('css/bilik.css') }}" rel="stylesheet">
 </head>
 <body>
 @php
@@ -21,7 +18,7 @@
     $pengguna = $isPemilik ? Auth::guard('pemilik')->user() : Auth::guard('penyewa')->user();
 @endphp
 
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary mb-4">
+<nav class="navbar navbar-expand-lg navbar-dark navbar-wood mb-4">
     <div class="container">
         <a class="navbar-brand" href="{{ $pengguna ? route('dashboard') : route('beranda') }}">
             <i class="bi bi-house-door-fill"></i> Bilik
@@ -93,6 +90,10 @@
 
     @yield('content')
 </main>
+
+<footer class="footer-bilik text-center py-3">
+    © {{ date('Y') }} Bilik · Sistem Informasi Penyewaan Kos
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>

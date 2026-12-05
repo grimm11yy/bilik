@@ -2,23 +2,29 @@
 @section('title', 'Kamar Tersedia')
 
 @section('content')
-<div class="p-4 p-md-5 mb-4 bg-white rounded-3 shadow-sm">
-    <h1 class="fw-bold">Cari kamar kos tanpa harus bertanya dulu.</h1>
-    <p class="lead text-muted mb-0">Lihat kamar yang masih kosong beserta harga dan fasilitasnya, lalu ajukan sewa langsung dari Bilik.</p>
+<div class="hero-kayu p-4 p-md-5 mb-5">
+    <h1 class="display-5 mb-3">Cari kamar kos tanpa harus bertanya dulu.</h1>
+    <p class="lead mb-4 col-lg-8">Lihat kamar yang masih kosong beserta harga dan fasilitasnya, lalu ajukan sewa langsung dari Bilik.</p>
+    @guest('penyewa')
+        @guest('pemilik')
+            <a href="{{ route('register') }}" class="btn btn-light btn-lg me-2"><i class="bi bi-person-plus"></i> Daftar Sekarang</a>
+            <a href="{{ route('login') }}" class="btn btn-outline-light btn-lg">Login</a>
+        @endguest
+    @endguest
 </div>
 
-<h5 class="mb-3">Kamar tersedia ({{ $kamar->count() }})</h5>
+<h4 class="mb-3">Kamar tersedia ({{ $kamar->count() }})</h4>
 <div class="row g-3">
     @forelse ($kamar as $k)
         <div class="col-sm-6 col-lg-4">
-            <div class="card h-100">
+            <div class="card kartu-kamar h-100">
                 <div class="card-body">
                     <div class="d-flex justify-content-between">
-                        <h5 class="card-title mb-1">Kamar {{ $k->noKamar }}</h5>
+                        <h5 class="card-title mb-1"><i class="bi bi-door-open" style="color:#8b5a2b"></i> Kamar {{ $k->noKamar }}</h5>
                         @include('partials.badge-status', ['status' => $k->statusKamar])
                     </div>
                     <div class="text-muted mb-2">{{ $k->tipeKamar }}</div>
-                    <div class="fs-5 fw-semibold text-primary mb-2">@rupiah($k->hargaPerBulan)<small class="text-muted fs-6"> /bulan</small></div>
+                    <div class="fs-5 fw-semibold harga-kamar mb-2">@rupiah($k->hargaPerBulan)<small class="text-muted fs-6"> /bulan</small></div>
                     @foreach ($k->fasilitas as $f)
                         <span class="badge text-bg-light border">{{ $f->namaFasilitas }}</span>
                     @endforeach
