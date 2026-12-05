@@ -78,11 +78,27 @@ Kebutuhan: PHP 8.3+, Composer, dan MySQL/MariaDB (misalnya lewat XAMPP atau Lara
    ```bash
    php artisan migrate --seed
    ```
+   Cara ini juga memasang foto contoh pada kamar. Kalau lebih suka mengimpor file SQL, lihat bagian [Impor lewat file SQL](#impor-lewat-file-sql) di bawah dan lewati langkah ini.
 6. Jalankan server.
    ```bash
    php artisan serve
    ```
 7. Buka http://localhost:8000 di browser.
+
+### Impor lewat file SQL
+
+Struktur dan data contoh yang sama juga tersedia sebagai [database/bilik.sql](database/bilik.sql), untuk yang ingin mengimpor lewat phpMyAdmin atau MySQL tanpa menjalankan migration.
+
+1. Impor file tersebut. File ini membuat database `bilik` sendiri, jadi tidak perlu membuat database kosong dulu.
+   - phpMyAdmin: buka tab **Impor**, pilih `database/bilik.sql`, lalu jalankan.
+   - Terminal: `mysql -u root < database/bilik.sql`
+2. Salin foto contoh supaya tampil di aplikasi (file SQL hanya menyimpan nama filenya).
+   ```bash
+   mkdir -p public/uploads/kamar
+   cp database/seeders/foto/*.jpg public/uploads/kamar/
+   ```
+   Di Windows PowerShell: `New-Item -ItemType Directory -Force public\uploads\kamar; Copy-Item database\seeders\foto\*.jpg public\uploads\kamar\`
+3. Lanjutkan ke langkah 6 (jalankan server). Akun contohnya sama dengan di bawah.
 
 ### Akun contoh
 
